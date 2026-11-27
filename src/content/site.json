@@ -100,6 +100,35 @@
     "subtitle": "works from me....",
     "items": [
       {
+        "name": "OctalPOS",
+        "image": "projects/octalpos.webp",
+        "description": "A multi-tenant point of sale I designed and built solo for Kenyan dukas, hardware stores and gas dealers. It handles M-PESA, cash and credit sales, price bargaining with an owner-set floor, layaway, debts and gas-cylinder trading. Built with Next.js, TypeScript and MongoDB, with about 477 automated tests.",
+        "demo": "https://earnest-malabi-96b8d3.netlify.app/"
+      },
+      {
+        "name": "NotNaice POS",
+        "image": "projects/notnaice-pos.webp",
+        "description": "Point of sale and business system for an ice cream and coffee shop in Kasarani. It runs the till, a self-service kiosk and delivery orders, takes M-Pesa by STK Push and Paybill, and keeps selling through power and internet cuts. Profit, cash flow and tax reports. Next.js, TypeScript, MongoDB."
+      },
+      {
+        "name": "Not Na Ice Website",
+        "image": "projects/not-na-ice-website.webp",
+        "description": "The customer website for Not Na Ice: browse the menu, order for delivery, pickup or dine-in, and pay with M-Pesa. Prices are recomputed and payments verified on the server, and paid orders go straight to the shop's POS. Next.js, TypeScript, MongoDB and NextAuth.",
+        "demo": "https://notnaice.co.ke/"
+      },
+      {
+        "name": "Intermo Investments",
+        "image": "projects/intermo-investments.webp",
+        "description": "An online footwear shop for a Nairobi retailer. Customers browse about 110 products, sign in with Google and order by M-Pesa STK Push or WhatsApp. Staff manage products and orders in Sanity Studio. Built with Next.js, Sanity and Tailwind CSS, with SEO structured data.",
+        "demo": "https://www.intermoinvestments.com/"
+      },
+      {
+        "name": "David Eshiwani Portfolio",
+        "image": "projects/david-eshiwani-portfolio.webp",
+        "description": "A single-page, art-directed portfolio for a Nairobi creative and UI/UX designer, with case-study pages and a YouTube videos page. Fully static Next.js with Tailwind CSS and pure-CSS motion. All content lives in one JSON file, and pages ship structured data for search engines.",
+        "demo": "https://www.daveshiwani.com/"
+      },
+      {
         "name": "Artika Hub Dance",
         "image": "projects/artika-dance.webp",
         "description": "'Introducing 'Artika Hub Limited Dance', a sleek one-page project developed using React and Vite. With its intuitive navigation and a dedicated contact section for email outreach, it's not only visually appealing but also user-friendly",
