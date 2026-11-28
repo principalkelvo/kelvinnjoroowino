@@ -201,6 +201,13 @@
     "subtitle": "Live products I designed, built and still maintain.",
     "items": [
       {
+        "id": "octalpos",
+        "name": "OctalPOS",
+        "image": "projects/octalpos.webp",
+        "description": "Multi-tenant point of sale for Kenyan dukas, hardware stores and gas dealers, with M-PESA, credit sales and bargaining.",
+        "demo": "https://earnest-malabi-96b8d3.netlify.app/"
+      },
+      {
         "id": "not-na-ice-website",
         "name": "Not Na Ice Website",
         "image": "projects/not-na-ice-website.webp",
@@ -227,13 +234,6 @@
         "image": "projects/artika-hub.webp",
         "description": "Multi-page site for a Nairobi entertainment and wellness company: dance, media and merchandise.",
         "demo": "https://artikahub.com/"
-      },
-      {
-        "id": "octalpos",
-        "name": "OctalPOS",
-        "image": "projects/octalpos.webp",
-        "description": "Multi-tenant point of sale for Kenyan dukas, hardware stores and gas dealers, with M-PESA, credit sales and bargaining.",
-        "demo": "https://earnest-malabi-96b8d3.netlify.app/"
       },
       {
         "id": "notnaice-pos",

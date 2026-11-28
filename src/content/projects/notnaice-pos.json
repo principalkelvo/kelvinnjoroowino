@@ -32,7 +32,7 @@
     },
     {
       "label": "Demo",
-      "value": "Runs on live business data, so there's no public demo. Walkthrough on request."
+      "value": "Runs on live business data, so there's no public demo. Screenshots are from the live system with personal details blurred and sales figures left out. Walkthrough on request."
     }
   ],
   "tags": [
@@ -84,5 +84,34 @@
       ]
     }
   ],
-  "gallery": []
+  "gallery": [
+    {
+      "image": "projects/notnaice-pos/till.webp",
+      "caption": "The till: today's weather advice for staff, walk-in, kiosk & online and paybill orders, and products by size."
+    },
+    {
+      "image": "projects/notnaice-pos/analytics.webp",
+      "caption": "Admin dashboard: weather for each part of the day and the expected number of orders, today and tomorrow."
+    },
+    {
+      "image": "projects/notnaice-pos/customers.webp",
+      "caption": "Customer insights: who comes back, how fast, and where to win the second visit."
+    },
+    {
+      "image": "projects/notnaice-pos/sms.webp",
+      "caption": "SMS: credit, opt-outs and the automatic rider-on-the-way message."
+    },
+    {
+      "image": "projects/notnaice-pos/guide.webp",
+      "caption": "A built-in staff guide for the till, kiosk, rewards and deliveries."
+    },
+    {
+      "image": "projects/notnaice-pos/staff.webp",
+      "caption": "Staff accounts and roles (emails blurred)."
+    },
+    {
+      "image": "projects/notnaice-pos/time-tracking.webp",
+      "caption": "Clock-in and clock-out time sheets for staff."
+    }
+  ]
 }

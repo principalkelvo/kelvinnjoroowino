@@ -33,6 +33,10 @@
     {
       "label": "Timeline",
       "value": "December 2025 to today, live in production"
+    },
+    {
+      "label": "Screenshots",
+      "value": "From the built-in test shop, seeded with a year of realistic sample data (no real customers)."
     }
   ],
   "tags": [
@@ -93,20 +97,44 @@
   ],
   "gallery": [
     {
-      "image": "projects/octalpos/login.webp",
-      "caption": "Sign-in. Each shop's data, staff and features are isolated."
+      "image": "projects/octalpos/debts.webp",
+      "caption": "Debt management: every unpaid debt aged into current, aging, high risk and bad debt, worst first."
     },
     {
-      "image": "projects/octalpos/register.webp",
-      "caption": "Shop registration: new shops wait for platform approval."
+      "image": "projects/octalpos/pos.webp",
+      "caption": "The till: search 105 products, see each item's best price, and take cash, M-PESA, split, debt or a deposit."
     },
     {
-      "image": "projects/octalpos/help.webp",
-      "caption": "Built-in help and documentation for owners and staff."
+      "image": "projects/octalpos/dashboard.webp",
+      "caption": "Owner's dashboard: revenue, profit, money owed, stock alerts and pickups at a glance."
+    },
+    {
+      "image": "projects/octalpos/cylinders.webp",
+      "caption": "Gas cylinders: full, empty and out-with-clients counts per brand and size, plus the day's counter report."
+    },
+    {
+      "image": "projects/octalpos/layaway.webp",
+      "caption": "Lipa Pole Pole: instalment orders with progress, balance and pickup dates."
+    },
+    {
+      "image": "projects/octalpos/customers.webp",
+      "caption": "Customers with credit limits, purchases and current debt."
+    },
+    {
+      "image": "projects/octalpos/reports.webp",
+      "caption": "Reports: revenue, profit and margin, cash vs credit sales, and debts by category."
+    },
+    {
+      "image": "projects/octalpos/products.webp",
+      "caption": "Products and stock: selling, best and cost prices, reorder levels and stock status."
+    },
+    {
+      "image": "projects/octalpos/users.webp",
+      "caption": "Staff and permissions: owner, manager, cashier, accountant and storekeeper roles, plus custom overrides."
     },
     {
       "image": "projects/octalpos/mobile-login.webp",
-      "caption": "Built for the phones and tablets most shops run their till on."
+      "caption": "Works on the phones and tablets most shops run their till on."
     }
   ]
 }
