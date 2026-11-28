@@ -1,0 +1,74 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Portfolio website",
+  "status": "Live at daveshiwani.com · I maintain it",
+  "tagline": "An art-directed portfolio for a Nairobi creative and UI/UX designer, built to impress people and be understood by search engines and AI assistants.",
+  "metrics": [
+    {
+      "value": "1",
+      "label": "component ships JavaScript, the rest is static HTML"
+    },
+    {
+      "value": "1",
+      "label": "JSON file holds all the content"
+    },
+    {
+      "value": "100%",
+      "label": "CSS motion, no animation library"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "David Eshiwani, Creative Designer and UI/UX Designer"
+    },
+    {
+      "label": "Role",
+      "value": "Design, development and ongoing maintenance"
+    },
+    {
+      "label": "Stack",
+      "value": "Next.js 16 (fully static), TypeScript, Tailwind CSS v4, Vercel"
+    }
+  ],
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "SEO",
+    "Vercel"
+  ],
+  "intro": [
+    "The site tells one story from top to bottom: identity, personality, experience, capability, selected work, social proof and contact. Every word, link and project lives in one JSON file, so David can update it without touching code."
+  ],
+  "sections": [
+    {
+      "title": "Highlights",
+      "points": [
+        "Case-study pages with image and video galleries, and a curated carousel per project.",
+        "A videos page that embeds YouTube videos and Shorts, autoplaying muted only while on screen and loading each player only when first seen.",
+        "Pure-CSS motion: load animations, scroll-driven reveals, a sticky project stack and a marquee, all reduced for visitors who prefer less motion.",
+        "Structured data for the person, case studies and videos, plus a sitemap with images and videos, so search engines and AI answer engines understand the work.",
+        "Accessible: semantic landmarks, one h1 per page, a skip link and visible focus rings."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/david-eshiwani-portfolio/home.webp",
+      "caption": "Hero with portrait and roles."
+    },
+    {
+      "image": "projects/david-eshiwani-portfolio/case-study.webp",
+      "caption": "A case-study page."
+    },
+    {
+      "image": "projects/david-eshiwani-portfolio/videos.webp",
+      "caption": "The videos page."
+    },
+    {
+      "image": "projects/david-eshiwani-portfolio/mobile-home.webp",
+      "caption": "Mobile layout."
+    }
+  ]
+}

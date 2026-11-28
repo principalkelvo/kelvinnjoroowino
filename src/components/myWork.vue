@@ -170,7 +170,7 @@
             </div>
           </div>
           <div class="allCards" ref="cards">
-            <div v-for="project in projects.items" :key="project.name">
+            <div v-for="project in projects.items" :key="project.id" class="slot">
               <div class="card">
                 <div class="images">
                   <div class="imageHero">
@@ -189,6 +189,13 @@
                   <h2>{{ project.description }}</h2>
                   <hr style="border: 0.0625rem solid #faaa53; width: 80%" />
                   <div class="btn">
+                    <router-link
+                      v-if="hasProjectPage(project.id)"
+                      :to="{ name: 'project', params: { id: project.id } }"
+                      :aria-label="`${projects.detailsLabel || 'Read more'} about ${project.name}`"
+                    >
+                      <button tabindex="-1">{{ projects.detailsLabel || "Read more" }}</button>
+                    </router-link>
                     <a
                       v-if="project.design"
                       :href="project.design"
@@ -218,7 +225,7 @@
 </template>
 <script>
 import CustomersFeedback from "@/components/customersFeedback.vue";
-import content, { img } from "@/content";
+import content, { hasProjectPage, img } from "@/content";
 
 export default {
   name: "myWork",
@@ -230,10 +237,35 @@ export default {
       projects: content.projects,
     };
   },
+  mounted() {
+    // re-fit whenever the row's space changes (resize, rotate, font size)
+    this.resizeObserver = new ResizeObserver(() => this.fitCards());
+    this.resizeObserver.observe(this.$refs.cards.parentElement);
+  },
+  unmounted() {
+    this.resizeObserver?.disconnect();
+  },
   methods: {
     img,
+    hasProjectPage,
+    // distance from one card to the next (card + its margins)
+    cardStep() {
+      const [first, second] = this.$refs.cards.children;
+      if (!first) return 0;
+      return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+    },
+    // Show only whole cards: size the scroll area to exactly the number of
+    // cards that fit, so it never shows half a project.
+    fitCards() {
+      const row = this.$refs.cards;
+      const step = this.cardStep();
+      if (!step) return;
+      row.style.width = "";
+      const fits = Math.max(1, Math.floor(row.clientWidth / step));
+      row.style.width = `${Math.min(fits, row.children.length) * step}px`;
+    },
     scrollCards(direction) {
-      this.$refs.cards.scrollBy({ left: direction * 350, behavior: "smooth" });
+      this.$refs.cards.scrollBy({ left: direction * this.cardStep(), behavior: "smooth" });
     },
   },
 };
@@ -316,11 +348,20 @@ export default {
 .columns .cards .allCards {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow-x: scroll;
   overflow-y: hidden;
-  margin: 0 1rem;
+  margin: 0 auto;
   scrollbar-width: none;
+  /* always come to rest on a whole card (width is set in fitCards) */
+  scroll-snap-type: x mandatory;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.columns .cards .allCards .slot {
+  flex: none;
+  scroll-snap-align: start;
 }
 
 .columns .cards .allCards::-webkit-scrollbar {
@@ -342,7 +383,6 @@ export default {
   min-height: 13em;
   position: relative;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  scroll-snap-align: start;
 }
 
 .columns .cards .card:hover,
@@ -433,6 +473,13 @@ export default {
 }
 
 .columns .cards .card .buttons button {
-  margin: 1em;
+  margin: 0.5em;
+}
+
+/* up to three buttons (Read more, View Design, View Demo) wrap inside the card */
+.columns .cards .card .btn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 </style>

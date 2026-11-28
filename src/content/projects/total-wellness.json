@@ -1,0 +1,31 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Health platform",
+  "tagline": "A mental health platform for booking counsellors, paying, and talking by video call or chat.",
+  "facts": [
+    {
+      "label": "Role",
+      "value": "UI design (Figma) and full-stack development"
+    },
+    {
+      "label": "Stack",
+      "value": "React, Vite, Django"
+    }
+  ],
+  "tags": [
+    "React",
+    "Vite",
+    "Django",
+    "Figma"
+  ],
+  "intro": [
+    "Total Wellness lets people schedule appointments with counsellors, pay, and meet them by video call or chat, while admins follow system analytics. I designed the visuals in Figma and built the platform with React, Vite and Django."
+  ],
+  "sections": [],
+  "gallery": [
+    {
+      "image": "projects/total-wellness/home.webp",
+      "caption": "The landing page."
+    }
+  ]
+}

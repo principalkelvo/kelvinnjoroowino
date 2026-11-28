@@ -1,0 +1,85 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "E-commerce · footwear retail",
+  "status": "Live at intermoinvestments.com · I maintain it",
+  "tagline": "An online shop for a footwear retailer in Kamukunji, Nairobi, with M-Pesa and WhatsApp checkout and a CMS the staff run themselves.",
+  "metrics": [
+    {
+      "value": "~110",
+      "label": "products online"
+    },
+    {
+      "value": "2",
+      "label": "checkouts: M-Pesa and WhatsApp"
+    },
+    {
+      "value": "0",
+      "label": "code changes needed to add products"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "Intermo Investments Ltd, Kamukunji, Nairobi"
+    },
+    {
+      "label": "Role",
+      "value": "Full-stack development, SEO and ongoing maintenance"
+    },
+    {
+      "label": "Stack",
+      "value": "Next.js 15, React 19, Sanity v3, Auth.js, Safaricom Daraja, Zustand, Tailwind CSS, shadcn/ui"
+    }
+  ],
+  "tags": [
+    "Next.js",
+    "Sanity",
+    "M-Pesa",
+    "Tailwind CSS",
+    "SEO"
+  ],
+  "intro": [
+    "Customers browse around 110 products, sign in with Google and order by M-Pesa STK Push or WhatsApp. Staff manage products, categories and orders in an embedded Sanity Studio, guided by an owner's handbook I wrote for non-technical staff."
+  ],
+  "sections": [
+    {
+      "title": "Shopping that fits the stock",
+      "points": [
+        "Colour and size pickers driven by the product's photos and variants: tagging a photo with a colour is enough to show a colour button, and choosing a colour filters the gallery.",
+        "Sold-out items can't be added to the cart, and unavailable sizes are disabled per colour.",
+        "Two checkouts: M-Pesa STK Push, or a pre-filled WhatsApp message to the shop. Both create the order on the server with totals computed server-side.",
+        "Customers see their own orders after signing in."
+      ]
+    },
+    {
+      "title": "Built to be found",
+      "points": [
+        "Every page has its own title, description, canonical URL and social preview.",
+        "Structured data for the store, products and breadcrumbs, and a sitemap that adds new products automatically.",
+        "Listings render on the server, so search engines see the full catalogue."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/intermo-investments/home.webp",
+      "caption": "Home page with promotional banners and product shelves."
+    },
+    {
+      "image": "projects/intermo-investments/catalog.webp",
+      "caption": "The full catalogue with category filters."
+    },
+    {
+      "image": "projects/intermo-investments/product.webp",
+      "caption": "A product page with colour and size selection."
+    },
+    {
+      "image": "projects/intermo-investments/how-to-order.webp",
+      "caption": "Customer guide to ordering by M-Pesa or WhatsApp."
+    },
+    {
+      "image": "projects/intermo-investments/mobile-home.webp",
+      "caption": "Mobile layout."
+    }
+  ]
+}

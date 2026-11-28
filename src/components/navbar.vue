@@ -18,11 +18,11 @@
             <div class="navbar-items">
                 <ul>
                     <li v-for="link in textLinks" :key="link.section">
-                        <a :href="`#${link.section}`" :class="{ active: activeSection === link.section }"
+                        <a :href="`/#${link.section}`" @click.prevent="go(link.section)" :class="{ active: activeSection === link.section }"
                             :aria-current="activeSection === link.section ? 'location' : null">{{ link.label }}</a>
                     </li>
                     <!-- navbar items button -->
-                    <li v-if="contactLink"><a href="#contact" class="buttons is-large">
+                    <li v-if="contactLink"><a href="/#contact" @click.prevent="go('contact')" class="buttons is-large">
                             <button tabindex="-1">{{ contactLink.label }}</button>
                         </a></li>
                 </ul>
@@ -37,6 +37,7 @@
 import imgUrl from '@/assets/modeSVG/Switch - Orange.svg'
 import imgUrlDark from '@/assets/modeSVG/Land Switch - Dark.svg'
 import content from '@/content'
+import { goToSection } from '@/lib/goToSection'
 
 export default {
     name: 'navbar',
@@ -60,6 +61,9 @@ export default {
         },
     },
     methods: {
+        go(section) {
+            goToSection(this.$router, this.$store, section);
+        },
         darkModeToggle() {
             this.$store.commit('darkModeToggle');
         },

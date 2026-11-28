@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project page",
+  "description": "One file per project page: src/content/projects/<id>.json, where <id> matches the card's id in site.json. The page lives at /projects/<id>. Loaded only when someone opens that page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tagline", "intro"],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "category": { "$ref": "#/definitions/text", "description": "What kind of project, shown above the title, e.g. \"E-commerce · footwear retail\"" },
+    "status": { "$ref": "#/definitions/text", "description": "Shown with a green dot, e.g. \"Live at example.com · I maintain it\". Leave out if it isn't live." },
+    "tagline": { "$ref": "#/definitions/text", "description": "One sentence under the title. Also the page's Google snippet and link-preview text." },
+    "metrics": {
+      "description": "Up to 4 headline numbers shown big near the top, e.g. { \"value\": \"477\", \"label\": \"automated tests\" }. Real numbers only.",
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "label"],
+        "properties": {
+          "value": { "type": "string", "minLength": 1, "maxLength": 10 },
+          "label": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "facts": {
+      "description": "Short label/value pairs: Role, Client, Stack...",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "$ref": "#/definitions/text" },
+          "value": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "intro": { "description": "Opening paragraphs", "type": "array", "items": { "$ref": "#/definitions/text" } },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "properties": {
+          "title": { "$ref": "#/definitions/text" },
+          "text": { "description": "Paragraphs", "type": "array", "items": { "$ref": "#/definitions/text" } },
+          "points": { "description": "Bullet points", "type": "array", "items": { "$ref": "#/definitions/text" } }
+        }
+      }
+    },
+    "gallery": {
+      "description": "Screenshots in order; the first one is the big cover at the top of the page (use a wide desktop screenshot). Files go in src/content/images/projects/<id>/ (any size - resized to 1400px wide at build)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["image", "caption"],
+        "properties": {
+          "image": { "type": "string", "pattern": "^projects/[a-z0-9-]+/[\\w.-]+\\.(png|jpe?g|webp)$", "description": "e.g. projects/octalpos/till.png" },
+          "caption": { "$ref": "#/definitions/text", "description": "What the screenshot shows (also read by screen readers)" }
+        }
+      }
+    }
+  }
+}

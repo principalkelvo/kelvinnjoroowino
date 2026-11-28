@@ -1,0 +1,92 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "E-commerce · ordering & M-Pesa payments",
+  "status": "Live at notnaice.co.ke · I built it and run it",
+  "tagline": "Browse the menu, order for delivery, pickup or dine-in, and pay with M-Pesa. Paid orders reach the kitchen's POS within moments.",
+  "metrics": [
+    {
+      "value": "14",
+      "label": "delivery-area pages"
+    },
+    {
+      "value": "Verified",
+      "label": "every M-Pesa payment checked with Safaricom"
+    },
+    {
+      "value": "Guest",
+      "label": "checkout, no account needed"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "Not Na Ice, Kasarani, Nairobi"
+    },
+    {
+      "label": "Role",
+      "value": "Design and full-stack development"
+    },
+    {
+      "label": "Stack",
+      "value": "Next.js 15, React 19, TypeScript, Tailwind 4, MongoDB, NextAuth, Safaricom Daraja, Cloudinary, Sentry"
+    }
+  ],
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "MongoDB",
+    "M-Pesa",
+    "NextAuth",
+    "Vercel"
+  ],
+  "intro": [
+    "The customer website for Not Na Ice. Customers order as guests or with Google sign-in and pay by M-Pesa STK Push, and paid orders are handed straight to the shop's point of sale."
+  ],
+  "sections": [
+    {
+      "title": "How an order flows",
+      "points": [
+        "The server re-prices the cart from the product catalogue; prices sent by the browser are never trusted.",
+        "The M-Pesa callback is checked against Safaricom's own payment query, the amount must match, and each payment is processed once.",
+        "The paid order goes to the POS through a retrying outbox, so a POS outage never loses or blocks an order.",
+        "A scheduled worker retries deliveries, re-checks payments whose callback never arrived and raises alerts for stuck orders."
+      ]
+    },
+    {
+      "title": "Security",
+      "points": [
+        "Deny by default: every API route is listed with its access level, anything unlisted returns 404, and a test fails the build if a route is forgotten.",
+        "Request bodies validated with Zod, rate limits that hold across server instances, and uploads checked by file signature.",
+        "Strict security headers, and a structured activity log with an admin view of stuck orders."
+      ]
+    },
+    {
+      "title": "Built to be found",
+      "text": [
+        "Delivery-area pages for Kasarani, Roysambu, Mirema and 11 more neighbourhoods, a public how-to-order guide generated from the same delivery-fee data the server prices from, and accessibility checks with axe-core."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/not-na-ice-website/home.webp",
+      "caption": "Home page with seasonal hero banners."
+    },
+    {
+      "image": "projects/not-na-ice-website/menu.webp",
+      "caption": "The menu: ice cream, milkshakes and family trays, with offers."
+    },
+    {
+      "image": "projects/not-na-ice-website/delivery-area.webp",
+      "caption": "A delivery-area page with fee, time and distance."
+    },
+    {
+      "image": "projects/not-na-ice-website/how-to-order.webp",
+      "caption": "The public how-to-order guide."
+    },
+    {
+      "image": "projects/not-na-ice-website/mobile-home.webp",
+      "caption": "Mobile layout: most customers order from their phones."
+    }
+  ]
+}

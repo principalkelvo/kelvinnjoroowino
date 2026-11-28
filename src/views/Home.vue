@@ -11,6 +11,9 @@
               <a :href="hero.button.href">
                 <button tabindex="-1">{{ hero.button.label }}</button>
               </a>
+              <a v-if="hero.cv" :href="hero.cv.href" download>
+                <button class="no-fill" tabindex="-1">{{ hero.cv.label }}</button>
+              </a>
             </div>
           </div>
         </div>
@@ -98,6 +101,7 @@ import MyWork from "@/components/myWork.vue";
 import Skills from "@/components/skills.vue";
 import Contact from "@/components/contact.vue";
 import content, { img } from "@/content";
+import { startScrollEffects } from "@/lib/scrollEffects";
 
 export default {
   name: "Home",
@@ -116,6 +120,14 @@ export default {
   },
   methods: {
     img,
+  },
+  mounted() {
+    this.stopScrollEffects = startScrollEffects(this.$el, (id) =>
+      this.$store.commit("setActiveSection", id)
+    );
+  },
+  unmounted() {
+    this.stopScrollEffects?.();
   },
   computed: {
     profileImage() {
@@ -406,11 +418,24 @@ export default {
   border: none;
 }
 
+.paybtn .buttons {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
 .paybtn .buttons button {
   height: 100%;
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
+  padding: 0.7em 1.3em;
+}
+
+/* Hire me + Download CV side by side, same size */
+.paybtn .buttons button.no-fill {
+  margin: 0;
 }
 
 @media only screen and (min-width: 1470px) {

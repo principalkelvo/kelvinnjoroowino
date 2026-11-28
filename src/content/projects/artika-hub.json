@@ -1,0 +1,80 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Business website · entertainment & wellness",
+  "status": "Live at artikahub.com · I maintain it",
+  "tagline": "The website for Artika Hub Limited, a Nairobi entertainment and wellness company: dance classes, event photography and branded merchandise.",
+  "metrics": [
+    {
+      "value": "5",
+      "label": "pages: Home, Media, Dance, Merchandise, Contact"
+    },
+    {
+      "value": "3",
+      "label": "class types: open, private, organisations"
+    },
+    {
+      "value": "1 tap",
+      "label": "to chat on WhatsApp from any page"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "Artika Hub Limited, Nairobi"
+    },
+    {
+      "label": "Role",
+      "value": "Design, development and ongoing maintenance. I extended the original one-page site with the Media, Dance and Merchandise pages."
+    },
+    {
+      "label": "Stack",
+      "value": "React, Vite"
+    }
+  ],
+  "tags": [
+    "React",
+    "Vite",
+    "UI design"
+  ],
+  "intro": [
+    "Artika Hub started with a one-page dance site. As the business grew into photography, media services and merchandise, I grew the site with it into a multi-page website with a section for each line of business."
+  ],
+  "sections": [
+    {
+      "title": "What's on the site",
+      "points": [
+        "Home: the company's mission and programmes (photography, media services, entertainment and wellness, content creation).",
+        "Media: event photography and videography for personal shoots, weddings, events and music videos, with a booking call to action.",
+        "Dance: open, private and organisation classes, instructor profiles, student testimonials, and pricing plans with online and studio rates.",
+        "Merchandise: branded hoodies with prices and offers.",
+        "Contact: an enquiry form, plus a WhatsApp chat button on every page."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/artika-hub/media.webp",
+      "caption": "Media: event photography and videography."
+    },
+    {
+      "image": "projects/artika-hub/media-services.webp",
+      "caption": "Media services: personal shoots, weddings, events and music videos."
+    },
+    {
+      "image": "projects/artika-hub/programs.webp",
+      "caption": "Home: the company's programmes."
+    },
+    {
+      "image": "projects/artika-hub/dance.webp",
+      "caption": "Dance: classes, with student and instructor numbers."
+    },
+    {
+      "image": "projects/artika-hub/dance-plans.webp",
+      "caption": "Dance pricing plans."
+    },
+    {
+      "image": "projects/artika-hub/merchandise.webp",
+      "caption": "Merchandise: branded hoodies and offers."
+    }
+  ]
+}

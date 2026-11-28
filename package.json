@@ -4,20 +4,23 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "cv": "node scripts/build-cv.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
+    "@fontsource/istok-web": "^5.3.0",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "vue": "^3.5.43",
-    "vue-router": "^5.4.0",
-    "vue-testimonials": "^0.2.0",
-    "vuex": "^4.1.0"
+    "vue-router": "^5.5.3",
+    "vue-testimonials": "^0.2.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.10",
     "ajv": "^8.20.0",
+    "playwright-core": "^1.63.0",
+    "sharp": "^0.35.5",
     "vite": "^8.3.4",
     "vite-imagetools": "^12.0.1"
   },
