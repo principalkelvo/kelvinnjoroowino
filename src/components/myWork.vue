@@ -170,7 +170,7 @@
             </div>
           </div>
           <div class="allCards" ref="cards">
-            <div v-for="project in projects.items" :key="project.name">
+            <div v-for="project in projects.items" :key="project.id" class="slot">
               <div class="card">
                 <div class="images">
                   <div class="imageHero">
@@ -189,6 +189,13 @@
                   <h2>{{ project.description }}</h2>
                   <hr style="border: 0.0625rem solid #faaa53; width: 80%" />
                   <div class="btn">
+                    <router-link
+                      v-if="hasProjectPage(project.id)"
+                      :to="{ name: 'project', params: { id: project.id } }"
+                      :aria-label="`${projects.detailsLabel || 'Read more'} about ${project.name}`"
+                    >
+                      <button tabindex="-1">{{ projects.detailsLabel || "Read more" }}</button>
+                    </router-link>
                     <a
                       v-if="project.design"
                       :href="project.design"
@@ -218,7 +225,7 @@
 </template>
 <script>
 import CustomersFeedback from "@/components/customersFeedback.vue";
-import content, { img } from "@/content";
+import content, { hasProjectPage, img } from "@/content";
 
 export default {
   name: "myWork",
@@ -230,10 +237,36 @@ export default {
       projects: content.projects,
     };
   },
+  mounted() {
+    // re-centre whenever the row's space changes (resize, rotate, font size)
+    this.resizeObserver = new ResizeObserver(() => this.centerCards());
+    this.resizeObserver.observe(this.$refs.cards.parentElement);
+  },
+  unmounted() {
+    this.resizeObserver?.disconnect();
+  },
   methods: {
     img,
+    hasProjectPage,
+    // distance from one card to the next (card + its margins)
+    cardStep() {
+      const [first, second] = this.$refs.cards.children;
+      if (!first) return 0;
+      return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+    },
+    // The current project always comes to rest in the middle, with the
+    // neighbours peeking in at the sides so it's clear the row scrolls.
+    // Side padding of half the leftover space lets the first and last
+    // projects reach the centre too.
+    centerCards() {
+      const row = this.$refs.cards;
+      const step = this.cardStep();
+      if (!step) return;
+      const pad = Math.max(0, (row.clientWidth - step) / 2);
+      row.style.paddingInline = `${pad}px`;
+    },
     scrollCards(direction) {
-      this.$refs.cards.scrollBy({ left: direction * 350, behavior: "smooth" });
+      this.$refs.cards.scrollBy({ left: direction * this.cardStep(), behavior: "smooth" });
     },
   },
 };
@@ -321,6 +354,13 @@ export default {
   overflow-y: hidden;
   margin: 0 1rem;
   scrollbar-width: none;
+  /* always come to rest with one project in the middle (padding set in centerCards) */
+  scroll-snap-type: x mandatory;
+}
+
+.columns .cards .allCards .slot {
+  flex: none;
+  scroll-snap-align: center;
 }
 
 .columns .cards .allCards::-webkit-scrollbar {
@@ -342,7 +382,6 @@ export default {
   min-height: 13em;
   position: relative;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  scroll-snap-align: start;
 }
 
 .columns .cards .card:hover,
@@ -433,6 +472,13 @@ export default {
 }
 
 .columns .cards .card .buttons button {
-  margin: 1em;
+  margin: 0.5em;
+}
+
+/* up to three buttons (Read more, View Design, View Demo) wrap inside the card */
+.columns .cards .card .btn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 </style>

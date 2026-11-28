@@ -4,7 +4,19 @@
       <div class="columns">
         <div class="column is-12">
           <div class="card sliderWrapper">
+            <!-- the carousel only renders in the browser; until then (and for
+                 search engines and AI crawlers) the quotes show as plain text -->
+            <ul v-if="!mounted" class="quotes">
+              <li v-for="item in items" :key="item.title">
+                <blockquote>
+                  <p class="quote-title">{{ item.title }}</p>
+                  <p>{{ item.content }}</p>
+                  <footer>{{ item.author }}</footer>
+                </blockquote>
+              </li>
+            </ul>
             <vue-testimonials
+              v-else
               :items="items"
               arrow-color="#000000"
               ball-active-color-class="text-purple-500"
@@ -28,12 +40,42 @@ export default {
   data() {
     return {
       items: content.testimonials.map((t) => ({ ...t, image: img(t.image) })),
+      mounted: false,
     };
+  },
+  mounted() {
+    this.mounted = true;
   },
 };
 </script>
 
 <style scoped>
+.quotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quotes blockquote {
+  margin: 0;
+  max-width: 22rem;
+  text-align: center;
+}
+
+.quote-title {
+  font-weight: 700;
+  color: #7a5ad6;
+}
+
+.quotes footer {
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
 .section {
   display: flex;
   align-items: center;

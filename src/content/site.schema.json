@@ -37,7 +37,42 @@
         "url": { "type": "string", "pattern": "^https://", "description": "Live site address" },
         "themeColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$", "description": "Mobile browser bar colour" },
         "googleAnalyticsId": { "type": "string", "pattern": "^G-[A-Z0-9]+$" },
-        "googleSiteVerification": { "type": "string" }
+        "googleSiteVerification": { "type": "string" },
+        "shareImage": { "type": "string", "pattern": "^/[\\w./-]+\\.(png|jpe?g)$", "description": "Link-preview image for the home page: a 1200x630 JPG/PNG in public/, e.g. /og/home.jpg" }
+      }
+    },
+    "person": {
+      "description": "Who you are, for search engines and AI assistants (structured data, llms.txt). Not shown on the page.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "jobTitle", "summary", "sameAs"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text", "description": "Full name" },
+        "alternateNames": { "type": "array", "items": { "$ref": "#/definitions/text" }, "description": "Other names people search for" },
+        "jobTitle": { "$ref": "#/definitions/text" },
+        "summary": { "$ref": "#/definitions/text", "description": "2-3 factual sentences in the third person: who, where, what you build. AI assistants quote this." },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["city", "country"],
+          "properties": {
+            "city": { "$ref": "#/definitions/text" },
+            "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "Two-letter country code, e.g. KE" }
+          }
+        },
+        "worksFor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "$ref": "#/definitions/text" },
+            "url": { "$ref": "#/definitions/url" },
+            "role": { "$ref": "#/definitions/text" }
+          }
+        },
+        "knowsAbout": { "type": "array", "items": { "$ref": "#/definitions/text" }, "description": "Skills and topics" },
+        "sameAs": { "type": "array", "items": { "type": "string", "pattern": "^https://" }, "description": "Your profiles elsewhere (GitHub, LinkedIn...), so search engines link them to you" },
+        "cv": { "type": "string", "pattern": "^/\\S*\\.pdf$", "description": "Public CV file in public/" }
       }
     },
     "nav": {
@@ -81,6 +116,16 @@
             "alt": { "$ref": "#/definitions/text", "description": "Describes the photo for screen readers" },
             "light": { "$ref": "#/definitions/image", "description": "Shown in light mode, e.g. profile/light.webp (transparent background works best)" },
             "dark": { "$ref": "#/definitions/image", "description": "Shown in dark mode" }
+          }
+        },
+        "cv": {
+          "description": "Optional 'Download CV' button beside the hero button",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "href"],
+          "properties": {
+            "label": { "$ref": "#/definitions/text" },
+            "href": { "type": "string", "pattern": "^(https?://|/)\\S*\\.pdf$", "description": "A PDF in public/, e.g. /kelvin-njoro-owino-cv.pdf" }
           }
         },
         "socials": {
@@ -187,17 +232,19 @@
         "title": { "$ref": "#/definitions/text" },
         "highlight": { "$ref": "#/definitions/text", "description": "Coloured part of the title" },
         "subtitle": { "$ref": "#/definitions/text" },
+        "detailsLabel": { "$ref": "#/definitions/text", "description": "Card button that opens the project's own page, e.g. \"Read more\"" },
         "items": {
           "description": "Project cards, in display order (newest first works well)",
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "image", "description"],
+            "required": ["id", "name", "image", "description"],
             "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Page address /projects/<id>: lowercase words joined by dashes. Don't change it once shared" },
               "name": { "$ref": "#/definitions/text" },
-              "image": { "$ref": "#/definitions/image", "description": "Screenshot in projects/, any size - it's resized to 760px wide" },
-              "description": { "$ref": "#/definitions/text" },
+              "image": { "$ref": "#/definitions/image", "description": "Card screenshot in projects/, any size - it's resized to 760px wide" },
+              "description": { "type": "string", "minLength": 1, "maxLength": 120, "description": "Short card text (max 120 characters). The full story goes in projects/<id>.json" },
               "design": { "$ref": "#/definitions/url", "description": "Optional 'View Design' link (Figma etc.)" },
               "demo": { "$ref": "#/definitions/url", "description": "Optional 'View Demo' link" }
             }

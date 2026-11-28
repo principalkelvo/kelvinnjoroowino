@@ -1,0 +1,117 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Point of sale & business management",
+  "status": "In daily use at NotNaice · I built it and run it",
+  "tagline": "A point-of-sale system that also tells a small business whether it's making money.",
+  "metrics": [
+    {
+      "value": "1,850+",
+      "label": "customers served by the shop"
+    },
+    {
+      "value": "200+",
+      "label": "unit tests"
+    },
+    {
+      "value": "Offline",
+      "label": "sales keep working through outages"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "NotNaice, an ice cream and coffee shop in Kasarani, Nairobi (I co-own it)"
+    },
+    {
+      "label": "Role",
+      "value": "Sole designer and developer: research, UX, front end, back end, payments, deployment"
+    },
+    {
+      "label": "Stack",
+      "value": "Next.js, React, TypeScript, MongoDB, Tailwind CSS, Safaricom Daraja, Onfon SMS, Service Workers"
+    },
+    {
+      "label": "Demo",
+      "value": "Runs on live business data, so there's no public demo. Screenshots are from the live system with personal details blurred and sales figures left out. Walkthrough on request."
+    }
+  ],
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "MongoDB",
+    "M-Pesa",
+    "Offline-first",
+    "Netlify"
+  ],
+  "intro": [
+    "NotNaice POS runs the shop's till, a self-service kiosk and delivery orders, takes M-Pesa by prompt (STK Push) and to the paybill, and gives the owner profit, cash flow, tax and pricing reports."
+  ],
+  "sections": [
+    {
+      "title": "The challenge",
+      "text": [
+        "Off-the-shelf POS systems didn't fit how a small Kenyan shop actually runs. Most customers pay by M-Pesa, often straight to the paybill. Power and internet cuts are common. Sales were recorded, but costs, stock, tax and the effect of price changes weren't, so the owner couldn't answer the most important question: is this business surviving?"
+      ]
+    },
+    {
+      "title": "What I built",
+      "points": [
+        "A fast till: ice cream sizes, flavours, toppings, coffee, dine-in or takeaway, and delivery with riders.",
+        "Cash, M-Pesa STK Push, Paybill (C2B) or split payments.",
+        "A self-service kiosk on customer tablets; each tablet must be paired before it can take orders.",
+        "Website orders arrive at the till with an alert, and status changes sync back to the website.",
+        "Demand forecasting from weather, public and school holidays and local events, with a daily plan for staff.",
+        "Profit per month, break-even sales per day, cash flow, cash runway, and Turnover Tax and VAT-threshold tracking.",
+        "Pricing tools: margins, price history, and what a price change actually did to sales.",
+        "Loyalty tiers and SMS campaigns that respect holidays and opt-outs."
+      ]
+    },
+    {
+      "title": "Engineering highlights",
+      "points": [
+        "M-Pesa callbacks are treated as hints and re-verified with Safaricom before an order is marked paid.",
+        "Paybill payments are matched to orders atomically, so one payment can never pay for two orders.",
+        "Stable order IDs mean a retried request can never create a duplicate sale.",
+        "With no connection, cash sales are saved on the tablet and sent when the internet returns: counted on the right day, never duplicated, never silently dropped.",
+        "A service worker and a remembered sign-in mean the till opens after a power cut even with no internet.",
+        "Role-based access, rate limiting, an audit log of money-sensitive actions, and cost data that never reaches staff or kiosk screens."
+      ]
+    },
+    {
+      "title": "Results",
+      "text": [
+        "One system replaced paper records and guesswork: the owner sees sales, costs, profit, stock and tax in one place, and every report leads with one plain sentence they can act on. The shop keeps trading through power and internet cuts. 200+ unit tests cover the rules, and every change passes the TypeScript compiler, a linter and a production build before deployment."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/notnaice-pos/till.webp",
+      "caption": "The till: today's weather advice for staff, walk-in, kiosk & online and paybill orders, and products by size."
+    },
+    {
+      "image": "projects/notnaice-pos/analytics.webp",
+      "caption": "Admin dashboard: weather for each part of the day and the expected number of orders, today and tomorrow."
+    },
+    {
+      "image": "projects/notnaice-pos/customers.webp",
+      "caption": "Customer insights: who comes back, how fast, and where to win the second visit."
+    },
+    {
+      "image": "projects/notnaice-pos/sms.webp",
+      "caption": "SMS: credit, opt-outs and the automatic rider-on-the-way message."
+    },
+    {
+      "image": "projects/notnaice-pos/guide.webp",
+      "caption": "A built-in staff guide for the till, kiosk, rewards and deliveries."
+    },
+    {
+      "image": "projects/notnaice-pos/staff.webp",
+      "caption": "Staff accounts and roles (emails blurred)."
+    },
+    {
+      "image": "projects/notnaice-pos/time-tracking.webp",
+      "caption": "Clock-in and clock-out time sheets for staff."
+    }
+  ]
+}

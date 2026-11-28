@@ -3,9 +3,8 @@
         <ul>
             <!-- list rendering -->
             <li v-for="item in items.slice(0, 5)" :key="item.section"
-            @click="$store.commit('setActiveSection', item.section)"
             :class="{ active: activeSection === item.section }">
-                <a :href="`#${item.section}`" :aria-current="activeSection === item.section ? 'location' : null">
+                <a :href="`/#${item.section}`" @click.prevent="go(item.section)" :aria-current="activeSection === item.section ? 'location' : null">
                     <span class="icon">
                         <svg :viewBox="`0 0 ${icon(item)[0]} ${icon(item)[1]}`" aria-hidden="true">
                             <path :d="icon(item)[4]" fill="currentColor" />
@@ -23,6 +22,7 @@
 // individual icon imports are tree-shaken: only these paths get bundled
 import { faHouse, faWrench, faDiagramProject, faGears, faPhone, faUser, faStar, faCircle } from '@fortawesome/free-solid-svg-icons'
 import content from '@/content'
+import { goToSection } from '@/lib/goToSection'
 
 // icon names usable for nav.links[].icon in site.json
 const ICONS = {
@@ -42,6 +42,9 @@ export default {
         },
     },
     methods: {
+        go(section) {
+            goToSection(this.$router, this.$store, section);
+        },
         // [width, height, ligatures, unicode, path]
         icon(item) {
             return (ICONS[item.icon] || faCircle).icon

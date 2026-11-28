@@ -9,7 +9,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.emailjs.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.emailjs.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
@@ -33,3 +33,23 @@
   for = "/head.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# favicon isn't fingerprinted, so cache it for a week rather than forever
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# the CV keeps the same address when it's updated, so always revalidate
+[[headers]]
+  for = "/kelvin-njoro-owino-cv.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# every real page is prerendered to a file (scripts/prerender.mjs), and Netlify
+# serves dist/projects/<id>.html at /projects/<id>. Anything else is a 404, served
+# with the home page so visitors land somewhere useful.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

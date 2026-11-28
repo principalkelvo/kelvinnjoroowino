@@ -71,9 +71,11 @@ export default {
     },
     methods: {
         img,
-        // off-site links open in a new tab; in-page anchors (#section) don't
+        // off-site links open in a new tab; in-page anchors (#section) don't;
+        // a PDF on this site (the CV) downloads
         linkAttrs(href) {
-            return /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {}
+            if (/^https?:/.test(href)) return { target: "_blank", rel: "noopener noreferrer" }
+            return /\.pdf$/i.test(href) ? { download: "" } : {}
         },
     },
 }

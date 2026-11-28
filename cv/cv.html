@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  Source of the public CV (public/kelvin-njoro-owino-cv.pdf).
+  Edit this file, then run: npm run cv
+  Public version: no phone number or home address. Share those privately.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kelvin Njoro Owino - CV</title>
+<style>
+  @font-face { font-family: "Istok Web"; font-weight: 400; src: url("../node_modules/@fontsource/istok-web/files/istok-web-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Istok Web"; font-weight: 700; src: url("../node_modules/@fontsource/istok-web/files/istok-web-latin-700-normal.woff2") format("woff2"); }
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Istok Web", Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #222; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 2px solid #fa964d; padding-bottom: 8px; margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: 0.01em; }
+  .role { margin: 0; font-size: 11pt; color: #d9701f; font-weight: 700; }
+  .contact { margin: 4px 0 0; color: #444; }
+  .contact a { color: #1f3fbf; }
+  .contact span + span::before { content: "·"; margin: 0 6px; color: #999; }
+  h2 { margin: 12px 0 5px; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.1em; color: #d9701f; border-bottom: 1px solid #f1d2b6; padding-bottom: 2px; }
+  .summary { margin: 0; }
+  .job { margin: 0 0 7px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-head strong { font-size: 10.2pt; }
+  .job-head .when { white-space: nowrap; color: #555; font-weight: 700; font-size: 9pt; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .project { margin: 0 0 4px; break-inside: avoid; }
+  .project a { color: #1f3fbf; }
+  .skills { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 10px; margin: 0; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .edu { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; margin: 0; }
+  .edu span:nth-child(even) { color: #555; text-align: right; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kelvin Njoro Owino</h1>
+  <p class="role">Full-Stack Developer · UI/UX Designer</p>
+  <p class="contact">
+    <span>Nairobi, Kenya</span>
+    <span><a href="mailto:kelvinnjoroowino@gmail.com">kelvinnjoroowino@gmail.com</a></span>
+    <span><a href="https://principalkelvo.netlify.app/">principalkelvo.netlify.app</a></span>
+    <span><a href="https://github.com/principalkelvo">GitHub</a></span>
+    <span><a href="https://www.linkedin.com/in/kelvin-njoro-8abab4210">LinkedIn</a></span>
+    <span><a href="https://stackoverflow.com/users/15610959/principal-kelvin">Stack Overflow</a></span>
+  </p>
+</header>
+
+<h2>Profile</h2>
+<p class="summary">
+  Full-stack developer and co-owner of NotNaice, where I built and run the shop's point of sale,
+  customer website and M-Pesa payments. I build production systems for Kenyan businesses with
+  Next.js, React, TypeScript and MongoDB, backed by automated tests, and bring a background in
+  front-end engineering, UI/UX design, teaching and accounting.
+</p>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-head"><strong>NotNaice | Chief Manager &amp; Co-Owner</strong><span class="when">Current role</span></div>
+  <ul>
+    <li>Co-own and run daily operations of a fast-growing premium ice cream brand serving 1,850+ customers.</li>
+    <li>Built and deployed the shop's POS: till, self-service kiosk and delivery orders, M-Pesa STK Push and Paybill payments, offline sales through power and internet cuts, and profit, cash-flow and tax reports.</li>
+    <li>Built and run the customer website (notnaice.co.ke) with M-Pesa checkout that hands paid orders straight to the POS.</li>
+    <li>Designed a loyalty programme tracking repeat customers; reached a 35% new-to-returning customer conversion rate.</li>
+    <li>Lead the team responsible for product quality, customer service and weekly Sunday community events.</li>
+    <li>Oversee the brand's presence on Instagram, TikTok, Facebook, YouTube and Glovo, and drive decisions with data.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Megatherium | Frontend Engineer</strong><span class="when">Nov 2023 – Jul 2025</span></div>
+  <ul>
+    <li>Built front-end solutions with Vue.js and React.js in a team creating visual, interactive web applications for clients.</li>
+    <li>Worked on UI/UX design to keep interfaces intuitive and user-friendly.</li>
+    <li>Wrote end-to-end tests with Playwright to maintain quality standards.</li>
+    <li>Worked mainly remotely, contributing to technology solutions for Megatherium's IT services and consulting clients.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Hope Raisers | Technical Mentor</strong><span class="when">Jan 2023 – Nov 2023</span></div>
+  <ul>
+    <li>Mentored students in a tech school on programming concepts, best practices and tools.</li>
+    <li>Delivered lectures, workshops and one-on-one coaching in JavaScript, Python, Ruby, React.js, Node.js, Express.js, Vue.js, Next.js, Rails and Django.</li>
+    <li>Supported students' career growth and worked with fellow mentors to improve the curriculum.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Drash Labs | Junior Software Developer</strong><span class="when">Nov 2022 – Jan 2023</span></div>
+  <ul>
+    <li>Built SMS and rental management applications with Laravel and Vue.js across the full development lifecycle.</li>
+    <li>Developed front-end and back-end features and contributed to UI/UX design.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Pokot Tours and Travel | Full-Stack Developer</strong><span class="when">Apr 2021 – Dec 2021</span></div>
+  <ul>
+    <li>Designed and built the company website with HTML, CSS, Bootstrap, JavaScript and Figma.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Sama Source | Data Annotator</strong><span class="when">May 2021 – Nov 2021</span></div>
+  <ul>
+    <li>Annotated, labelled and classified image data with close attention to accuracy.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Neeves School | Junior Accountant</strong><span class="when">Feb 2021 – May 2021</span></div>
+  <ul>
+    <li>Assisted with daily and monthly accounting, maintained control procedures, and verified financial transactions.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><strong>Mordant Brands Kenya | Graphic Designer</strong><span class="when">Nov 2019 – Sep 2020</span></div>
+  <ul>
+    <li>Designed logos and posters with Photoshop and Figma.</li>
+  </ul>
+</div>
+
+<h2>Selected projects</h2>
+<p class="project"><strong>OctalPOS</strong>: multi-tenant point of sale for Kenyan dukas, hardware stores and gas dealers, with M-PESA and credit sales, price bargaining with an owner-set floor, layaway, debt tracking and role-based permissions. Next.js, TypeScript, MongoDB; about 477 automated tests. <a href="https://principalkelvo.netlify.app/projects/octalpos">Case study</a></p>
+<p class="project"><strong>NotNaice POS &amp; website</strong>: till, kiosk, delivery and M-Pesa payments that keep working offline, plus forecasting and profit reports; the customer site sends paid orders straight to the POS. <a href="https://principalkelvo.netlify.app/projects/notnaice-pos">Case study</a></p>
+<p class="project"><strong>Intermo Investments</strong>: online footwear shop with Google sign-in, M-Pesa and WhatsApp checkout, and Sanity CMS. <a href="https://www.intermoinvestments.com/">intermoinvestments.com</a></p>
+<p class="project"><strong>David Eshiwani Portfolio</strong>: art-directed, fully static Next.js portfolio with case studies, videos and structured data. <a href="https://www.daveshiwani.com/">daveshiwani.com</a></p>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>Languages</dt><dd>JavaScript, TypeScript, Python, Ruby, Java, PHP</dd>
+  <dt>Frameworks</dt><dd>Next.js, React, Vue, Node.js, Express, Django, Rails, Laravel, Tailwind CSS</dd>
+  <dt>Testing</dt><dd>Vitest, Playwright</dd>
+  <dt>Integrations</dt><dd>Safaricom Daraja (M-Pesa STK Push, C2B), SMS APIs, Sanity CMS, NextAuth / Auth.js</dd>
+  <dt>Databases</dt><dd>MongoDB, MySQL, PostgreSQL</dd>
+  <dt>Tools &amp; hosting</dt><dd>Git, GitHub, Docker, AWS (EC2, S3), DigitalOcean, Netlify, Vercel, Figma, Photoshop, Illustrator</dd>
+  <dt>Soft skills</dt><dd>Client engagement, problem solving, initiative, innovative thinking, team leadership, investigative and auditing skills</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="edu">
+  <span>Protech Automation – Fabrication</span><span>2023</span>
+  <span>Moringa School – Software Engineering</span><span>2022</span>
+  <span>Generation Kenya – Digital Customer Service</span><span>2021</span>
+  <span>Sama School – Introduction to Artificial Intelligence</span><span>2021</span>
+  <span>The Eldoret National Polytechnic – Diploma in Accountancy</span><span>2018 – 2021</span>
+  <span>Arc Skills – Certificate, Masonry Assistant II</span><span>2017</span>
+</div>
+
+<h2>Referees</h2>
+<p class="summary">Available on request.</p>
+
+</body>
+</html>

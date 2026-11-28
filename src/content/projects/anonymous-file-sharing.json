@@ -1,0 +1,36 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Web app · privacy",
+  "status": "Live on GitHub Pages",
+  "tagline": "Share files without an account or a trace.",
+  "facts": [
+    {
+      "label": "Role",
+      "value": "Design (Figma) and development"
+    },
+    {
+      "label": "Stack",
+      "value": "HTML, CSS, JavaScript, GitHub Pages"
+    }
+  ],
+  "tags": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Figma"
+  ],
+  "intro": [
+    "A file-sharing page that keeps people anonymous: drag and drop or browse to upload, with progress for each file. Designed in Figma first, then built with plain HTML, CSS and JavaScript, responsive on every device."
+  ],
+  "sections": [],
+  "gallery": [
+    {
+      "image": "projects/anonymous-file-sharing/design.webp",
+      "caption": "The Figma design, including upload progress."
+    },
+    {
+      "image": "projects/anonymous-file-sharing/build.webp",
+      "caption": "The built page."
+    }
+  ]
+}

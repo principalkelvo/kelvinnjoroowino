@@ -8,8 +8,13 @@ const presets = [
   import.meta.glob("./images/profile/*.{png,jpg,jpeg,webp}", {
     eager: true, import: "default", query: { h: 1000, format: "webp", quality: 82 },
   }),
+  // card screenshots
   import.meta.glob("./images/projects/*.{png,jpg,jpeg,webp}", {
     eager: true, import: "default", query: { w: 760, format: "webp", quality: 80 },
+  }),
+  // project page galleries (projects/<id>/*); only URLs, the files load on that page
+  import.meta.glob("./images/projects/*/*.{png,jpg,jpeg,webp}", {
+    eager: true, import: "default", query: { w: 1400, withoutEnlargement: true, format: "webp", quality: 80 },
   }),
   import.meta.glob("./images/testimonials/*.{png,jpg,jpeg,webp}", {
     eager: true, import: "default", query: { w: 160, h: 160, fit: "cover", format: "webp" },
@@ -30,3 +35,29 @@ export function img(path) {
 }
 
 export default site;
+
+// Project pages: one JSON file per project in ./projects/<id>.json. Each file is
+// its own small chunk, fetched only when someone opens /projects/<id>.
+const projectPages = import.meta.glob("./projects/*.json", { import: "default" });
+
+/** Whether the project with this id has its own page. */
+export function hasProjectPage(id) {
+  return `./projects/${id}.json` in projectPages;
+}
+
+const loadedPages = new Map();
+
+/** Load a project's page content (resolves to undefined if it has none). */
+export async function loadProjectPage(id) {
+  if (!loadedPages.has(id)) {
+    const load = projectPages[`./projects/${id}.json`];
+    if (!load) return undefined;
+    loadedPages.set(id, await load());
+  }
+  return loadedPages.get(id);
+}
+
+/** A page already loaded by loadProjectPage, without waiting (used when hydrating). */
+export function loadedProjectPage(id) {
+  return loadedPages.get(id);
+}

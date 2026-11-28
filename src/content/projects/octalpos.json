@@ -1,0 +1,140 @@
+{
+  "$schema": "../project.schema.json",
+  "category": "Multi-tenant point of sale (SaaS)",
+  "status": "Live in production · I build and maintain it",
+  "tagline": "A point of sale built for how small Kenyan shops really trade: M-PESA and credit, bargained prices, layaway and gas-cylinder exchanges.",
+  "metrics": [
+    {
+      "value": "477",
+      "label": "automated tests"
+    },
+    {
+      "value": "8",
+      "label": "modules each shop can switch on"
+    },
+    {
+      "value": "1",
+      "label": "deployment serving many shops"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Role",
+      "value": "Solo full-stack developer: product design, backend, frontend, testing, deployment"
+    },
+    {
+      "label": "Users",
+      "value": "Shop owners, managers, cashiers, accountants and a platform admin"
+    },
+    {
+      "label": "Stack",
+      "value": "Next.js 16, React 19, TypeScript, MongoDB, Tailwind CSS 4, Zod"
+    },
+    {
+      "label": "Timeline",
+      "value": "December 2025 to today, live in production"
+    },
+    {
+      "label": "Screenshots",
+      "value": "From the built-in test shop, seeded with a year of realistic sample data (no real customers)."
+    }
+  ],
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Tailwind CSS",
+    "Vitest",
+    "Playwright",
+    "Netlify"
+  ],
+  "intro": [
+    "OctalPOS is a multi-tenant point-of-sale system I designed and built for small Kenyan shops: dukas, hardware and electrical stores, and cooking-gas dealers. One deployment serves many shops, each with its own isolated data, staff, roles and feature set."
+  ],
+  "sections": [
+    {
+      "title": "The challenge",
+      "text": [
+        "Most POS software assumes a supermarket: fixed prices, card payments, one cashier. Small Kenyan shops work differently, and off-the-shelf tools push them back to notebooks."
+      ],
+      "points": [
+        "Customers pay with M-PESA, cash or both, and regulars buy on credit that has to be chased later.",
+        "Prices are bargained: the shelf price is an opening offer, and the owner has a floor they won't go below.",
+        "Customers pay in instalments (Lipa Pole Pole) and collect the goods once they've paid.",
+        "Gas dealers trade cylinders: exchanges by brand and size, deposits, and empties that go to the depot every night.",
+        "Owners don't want staff to see buying prices or profit, but still want them to sell."
+      ]
+    },
+    {
+      "title": "What I built",
+      "points": [
+        "A cart-based till for cash, M-PESA, split and credit payments, with printable receipts and per-item bargaining down to an owner-set best price.",
+        "Stock with low-stock alerts, SKU and size search (30*30 finds \"Tile 30x30\") and spreadsheet bulk import with per-row validation.",
+        "Customer credit limits and debts aged into current, aging, bad risk and bad debt, with partial repayments.",
+        "Lipa Pole Pole layaway: stock is reserved at order time and revenue is booked at handover.",
+        "Gas-cylinder trading: exchanges, deposits, loyalty discounts, an end-of-day report and an automatic overnight refill of empties.",
+        "Owner, manager, cashier and accountant roles, custom roles and per-person overrides.",
+        "Reports for sales, profit, debts and expenses, and a platform admin to approve, suspend and bill shops."
+      ]
+    },
+    {
+      "title": "Engineering highlights",
+      "points": [
+        "Price floor enforced on the server: one shared pricing module drives both the till's hints and the server's checks, so a hand-crafted request can't sell below the floor.",
+        "No double charges: every checkout carries an idempotency key, and sale, stock and debt writes run in one MongoDB transaction.",
+        "Safe overnight refill: stock rolls over in one atomic update per shop, so two tablets opening at once can't refill twice.",
+        "Permissions resolved on every request: buying prices and profit are stripped from API responses, and every query is scoped to the shop.",
+        "A test shop seeded through the real API with a year of history, so support can reproduce a bug as any role without touching real data."
+      ]
+    },
+    {
+      "title": "Quality",
+      "text": [
+        "About 477 automated tests guard the rules that cost a shop money when they break: 297 unit tests, 125 API integration tests against MongoDB and 55 end-to-end tests in Playwright. Security is tested at the API: a cashier's forged low price, another shop's customer on a sale and a suspended owner's session are all refused, and CI blocks known-vulnerable dependencies."
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "projects/octalpos/debts.webp",
+      "caption": "Debt management: every unpaid debt aged into current, aging, high risk and bad debt, worst first."
+    },
+    {
+      "image": "projects/octalpos/pos.webp",
+      "caption": "The till: search 105 products, see each item's best price, and take cash, M-PESA, split, debt or a deposit."
+    },
+    {
+      "image": "projects/octalpos/dashboard.webp",
+      "caption": "Owner's dashboard: revenue, profit, money owed, stock alerts and pickups at a glance."
+    },
+    {
+      "image": "projects/octalpos/cylinders.webp",
+      "caption": "Gas cylinders: full, empty and out-with-clients counts per brand and size, plus the day's counter report."
+    },
+    {
+      "image": "projects/octalpos/layaway.webp",
+      "caption": "Lipa Pole Pole: instalment orders with progress, balance and pickup dates."
+    },
+    {
+      "image": "projects/octalpos/customers.webp",
+      "caption": "Customers with credit limits, purchases and current debt."
+    },
+    {
+      "image": "projects/octalpos/reports.webp",
+      "caption": "Reports: revenue, profit and margin, cash vs credit sales, and debts by category."
+    },
+    {
+      "image": "projects/octalpos/products.webp",
+      "caption": "Products and stock: selling, best and cost prices, reorder levels and stock status."
+    },
+    {
+      "image": "projects/octalpos/users.webp",
+      "caption": "Staff and permissions: owner, manager, cashier, accountant and storekeeper roles, plus custom overrides."
+    },
+    {
+      "image": "projects/octalpos/mobile-login.webp",
+      "caption": "Works on the phones and tablets most shops run their till on."
+    }
+  ]
+}
