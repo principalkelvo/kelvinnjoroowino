@@ -238,8 +238,8 @@ export default {
     };
   },
   mounted() {
-    // re-fit whenever the row's space changes (resize, rotate, font size)
-    this.resizeObserver = new ResizeObserver(() => this.fitCards());
+    // re-centre whenever the row's space changes (resize, rotate, font size)
+    this.resizeObserver = new ResizeObserver(() => this.centerCards());
     this.resizeObserver.observe(this.$refs.cards.parentElement);
   },
   unmounted() {
@@ -254,15 +254,16 @@ export default {
       if (!first) return 0;
       return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
     },
-    // Show only whole cards: size the scroll area to exactly the number of
-    // cards that fit, so it never shows half a project.
-    fitCards() {
+    // The current project always comes to rest in the middle, with the
+    // neighbours peeking in at the sides so it's clear the row scrolls.
+    // Side padding of half the leftover space lets the first and last
+    // projects reach the centre too.
+    centerCards() {
       const row = this.$refs.cards;
       const step = this.cardStep();
       if (!step) return;
-      row.style.width = "";
-      const fits = Math.max(1, Math.floor(row.clientWidth / step));
-      row.style.width = `${Math.min(fits, row.children.length) * step}px`;
+      const pad = Math.max(0, (row.clientWidth - step) / 2);
+      row.style.paddingInline = `${pad}px`;
     },
     scrollCards(direction) {
       this.$refs.cards.scrollBy({ left: direction * this.cardStep(), behavior: "smooth" });
@@ -348,20 +349,18 @@ export default {
 .columns .cards .allCards {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   overflow-x: scroll;
   overflow-y: hidden;
-  margin: 0 auto;
+  margin: 0 1rem;
   scrollbar-width: none;
-  /* always come to rest on a whole card (width is set in fitCards) */
+  /* always come to rest with one project in the middle (padding set in centerCards) */
   scroll-snap-type: x mandatory;
-  flex: 0 1 auto;
-  min-width: 0;
 }
 
 .columns .cards .allCards .slot {
   flex: none;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
 
 .columns .cards .allCards::-webkit-scrollbar {
